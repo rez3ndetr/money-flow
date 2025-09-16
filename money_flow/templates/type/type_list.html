@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<h1>Типы</h1>
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for type in types %}
+        <tr>
+            <td>{{ type.id }}</td>
+            <td>{{ type.name }}</td>
+            <td>
+                <a href="{% url 'entities:type_update' type.pk %}">✏️</a>
+                <a href="{% url 'entities:type_delete' type.pk %}">🗑️</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">Нет данных</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'entities:type_create' %}" class="add-button btn btn-primary">➕ Добавить запись</a>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<h1>Подкатегории</h1>
+<form method="get">
+    <label>Фильтр по категории:</label>
+    <select name="category">
+        <option value="">Все</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if cat.id|stringformat:"s" == selected_category %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+        {% endfor %}
+    </select>
+    {% bootstrap_button button_type="submit" content="Фильтр" %}
+</form>
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Категория</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for subcategory in subcategories %}
+        <tr>
+            <td>{{ subcategory.id }}</td>
+            <td>{{ subcategory.name }}</td>
+            <td>{{ subcategory.category.name }}</td>
+            <td>
+                <a href="{% url 'entities:subcategory_update' subcategory.pk %}">✏️</a>
+                <a href="{% url 'entities:subcategory_delete' subcategory.pk %}">🗑️</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Нет данных</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'entities:subcategory_create' %}" class="add-button btn btn-primary">➕ Добавить запись</a>
+{% endblock %}

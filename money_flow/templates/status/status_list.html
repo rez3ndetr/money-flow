@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<h1>Статусы</h1>
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for status in statuses %}
+        <tr>
+            <td>{{ status.id }}</td>
+            <td>{{ status.name }}</td>
+            <td>
+                <a href="{% url 'entities:status_update' status.pk %}">✏️</a>
+                <a href="{% url 'entities:status_delete' status.pk %}">🗑️</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">Нет данных</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'entities:status_create' %}" class="add-button btn btn-primary">➕ Добавить запись</a>
+{% endblock %}
